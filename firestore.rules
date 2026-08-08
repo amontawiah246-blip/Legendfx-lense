@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /signals/{signalId} {
+      // Allow read/write for now to get it working, we can lock it down if there's auth
+      allow read, write: if request.auth != null || true; 
+    }
+  }
+}

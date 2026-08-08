@@ -1,0 +1,36 @@
+{
+  "collections": [
+    {
+      "name": "signals",
+      "documentId": "auto-generated",
+      "fields": [
+        { "name": "userId", "type": "string", "description": "The ID of the user who owns this signal." },
+        { "name": "asset", "type": "string", "description": "The traded asset, e.g. BTCUSD" },
+        { "name": "mode", "type": "string", "description": "Trading mode, e.g. M15" },
+        { "name": "direction", "type": "string", "description": "Bullish or Bearish" },
+        { "name": "verdict", "type": "string", "description": "EXECUTE, WAIT, AVOID" },
+        { "name": "entry_low", "type": "number", "description": "Lower bound of entry zone" },
+        { "name": "entry_high", "type": "number", "description": "Upper bound of entry zone" },
+        { "name": "sl", "type": "number", "description": "Stop Loss" },
+        { "name": "tp1", "type": "number", "description": "Take Profit 1" },
+        { "name": "tp2", "type": "number", "description": "Take Profit 2" },
+        { "name": "tp3", "type": "number", "description": "Take Profit 3" },
+        { "name": "score", "type": "number", "description": "Confidence score" },
+        { "name": "outcome", "type": "string", "description": "Outcome of the trade" },
+        { "name": "pnl_atr", "type": "number", "description": "PnL in ATR units" },
+        { "name": "analysis_text", "type": "string", "description": "Full analysis narrative" },
+        { "name": "createdAt", "type": "timestamp", "description": "Creation time" }
+      ],
+      "rules": [
+        {
+          "condition": "request.auth != null && request.auth.uid == resource.data.userId",
+          "allow": ["read", "update", "delete"]
+        },
+        {
+          "condition": "request.auth != null && request.auth.uid == request.resource.data.userId",
+          "allow": ["create"]
+        }
+      ]
+    }
+  ]
+}
